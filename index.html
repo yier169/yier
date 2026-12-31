@@ -3,9 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- 可替换：页面标题 -->
-    <title>个人主页</title>
-    <meta name="description" content="广西科技师范学院软件工程在读 · 个人主页">
+    <title>资料汇总 · 广西科技师范学院</title>
+    <meta name="description" content="广西科技师范学院学习资料汇总站：课程文档、编程笔记、算法竞赛与路线规划资料">
     <link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
     <link href="https://miaoda.feishu.cn/fonts/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
     <style>
@@ -150,6 +149,10 @@
             border-radius: 12px; display: flex; align-items: center; justify-content: center;
             font-weight: 700; font-size: 20px; box-shadow: 0 8px 32px rgba(5, 150, 105, 0.3);
         }
+        .logo-img {
+            width: 45px; height: 45px; border-radius: 12px; object-fit: cover;
+            box-shadow: 0 8px 32px rgba(5, 150, 105, 0.3);
+        }
         .logo-text {
             font-size: 22px; font-weight: 600;
             background: linear-gradient(135deg, var(--emerald-light), var(--gold));
@@ -180,7 +183,7 @@
             transition: background var(--transition-fast);
         }
         .user-avatar {
-            width: 42px; height: 42px; border-radius: 12px;
+            width: 42px; height: 42px; border-radius: 12px; object-fit: cover;
             background: linear-gradient(135deg, var(--emerald), var(--gold));
             display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 16px;
         }
@@ -281,6 +284,16 @@
             background: var(--glass-bg); border: 1px solid var(--glass-border); color: var(--text-muted);
         }
         .item-meta { font-size: 12px; color: var(--text-muted); font-family: 'Space Mono', monospace; }
+
+        /* 文件类型标识 */
+        .file-badge {
+            display: inline-flex; align-items: center; padding: 5px 11px; border-radius: 8px;
+            font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.5px;
+        }
+        .file-badge.pdf { background: rgba(16, 185, 129, 0.15); color: var(--success); }
+        .file-badge.rar { background: rgba(224, 122, 95, 0.15); color: var(--coral); }
+        .file-badge.zip { background: rgba(212, 165, 116, 0.18); color: var(--gold); }
+        .file-badge.doc { background: rgba(59, 130, 246, 0.15); color: var(--info); }
 
         .status-badge {
             display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 20px;
@@ -392,9 +405,8 @@
         <!-- Sidebar -->
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-header">
-                <!-- 可替换：首字母 Logo -->
-                <div class="logo">Y</div>
-                <span class="logo-text">Home</span>
+                <img class="logo-img" src="assets/badge.png" alt="广西科技师范学院校徽">
+                <span class="logo-text">广西科技师范学院</span>
             </div>
 
             <ul class="nav-menu">
@@ -402,15 +414,7 @@
                     <span class="nav-section-title">导航</span>
                     <ul>
                         <li class="nav-item">
-                            <a href="#about" class="nav-link active" data-target="about">
-                                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
-                                </svg>
-                                关于我
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="#stats" class="nav-link" data-target="stats">
+                            <a href="#stats" class="nav-link active" data-target="stats">
                                 <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
                                 </svg>
@@ -447,10 +451,9 @@
 
             <div class="sidebar-footer">
                 <div class="user-profile">
-                    <div class="user-avatar">Y</div>
+                    <img class="user-avatar" src="assets/badge.png" alt="广西科技师范学院校徽">
                     <div class="user-info">
-                        <div class="user-name">软件工程在读</div>
-                        <div class="user-role">广西科技师范学院</div>
+                        <div class="user-name">广西科技师范学院</div>
                     </div>
                 </div>
             </div>
@@ -460,7 +463,7 @@
         <main class="main-content">
             <!-- Top Navbar -->
             <nav class="navbar">
-                <h1 class="page-title" id="page-title">关于我</h1>
+                <h1 class="page-title" id="page-title">数据概览</h1>
                 <div class="navbar-right">
                     <button class="nav-btn" id="theme-toggle" title="切换深浅色模式">
                         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -477,20 +480,6 @@
                 </div>
             </nav>
 
-            <!-- ===== Section: 关于我 ===== -->
-            <section class="section" id="about">
-                <div class="glass-card glass-card-3d hero-card">
-                    <div class="profile-header">
-                        <!-- 可替换：头像首字母；如需真实头像可换成 <img src="assets/avatar.jpg"> -->
-                        <div class="profile-avatar-large">Y</div>
-                        <div class="profile-info">
-                            <h2>广西科技师范学院</h2>
-                            <div class="profile-tagline">软件工程在读</div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
             <!-- ===== Section: 数据概览 ===== -->
             <section class="section" id="stats">
                 <div class="section-head">
@@ -502,8 +491,7 @@
                         <div class="stat-card-inner">
                             <div class="stat-info">
                                 <h3>资料数量</h3>
-                                <!-- 占位数字，随资料条目自动对应 -->
-                                <div class="stat-value">12</div>
+                                <div class="stat-value">9</div>
                             </div>
                             <div class="stat-icon cyan">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="var(--emerald-light)" stroke-width="2">
@@ -560,7 +548,7 @@
             <section class="section" id="resources">
                 <div class="section-head">
                     <h2 class="section-title">资料</h2>
-                    <p class="section-subtitle">课程文档、编程笔记与学习资料（分类可后续调整）</p>
+                    <p class="section-subtitle">课程文档、编程笔记、算法竞赛与路线规划资料，点击即可查看或下载</p>
                 </div>
 
                 <!-- 分类筛选菜单 -->
@@ -573,52 +561,111 @@
                 </div>
 
                 <div class="card-grid" data-filter-target="resources">
-                    <!-- 占位资料卡片，后续替换为真实文档链接/说明 -->
                     <div class="glass-card item-card" data-category="doc">
                         <div class="item-top">
-                            <div class="item-name">示例：C 语言期末复习笔记</div>
-                            <span class="status-badge completed">文档</span>
+                            <div class="item-name">50个经典C、C++面试题</div>
+                            <span class="file-badge pdf">PDF</span>
                         </div>
-                        <p class="item-desc">占位条目，后续可替换为课程讲义、复习资料或文档链接。</p>
                         <div class="item-footer">
-                            <div class="item-tags"><span class="item-tag">C 语言</span><span class="item-tag">课程</span></div>
-                            <span class="item-meta">2026-12</span>
+                            <div class="item-tags"><span class="item-tag">C/C++</span></div>
+                            <span class="item-meta">532 KB</span>
+                            <a class="item-link" href="assets/docs/cpp-interview-50.pdf" target="_blank" rel="noopener">查看 / 下载</a>
+                        </div>
+                    </div>
+
+                    <div class="glass-card item-card" data-category="doc">
+                        <div class="item-top">
+                            <div class="item-name">高质量的 C-C++ 编程</div>
+                            <span class="file-badge pdf">PDF</span>
+                        </div>
+                        <div class="item-footer">
+                            <div class="item-tags"><span class="item-tag">C/C++</span></div>
+                            <span class="item-meta">323 KB</span>
+                            <a class="item-link" href="assets/docs/high-quality-cpp.pdf" target="_blank" rel="noopener">查看 / 下载</a>
+                        </div>
+                    </div>
+
+                    <div class="glass-card item-card" data-category="doc">
+                        <div class="item-top">
+                            <div class="item-name">C语言100道常考编程题</div>
+                            <span class="file-badge pdf">PDF</span>
+                        </div>
+                        <div class="item-footer">
+                            <div class="item-tags"><span class="item-tag">C 语言</span></div>
+                            <span class="item-meta">2.5 MB</span>
+                            <a class="item-link" href="assets/docs/c-100-common-problems.pdf" target="_blank" rel="noopener">查看 / 下载</a>
                         </div>
                     </div>
 
                     <div class="glass-card item-card" data-category="note">
                         <div class="item-top">
-                            <div class="item-name">示例：数据结构学习记录</div>
-                            <span class="status-badge processing">笔记</span>
+                            <div class="item-name">Java学习攻略详解</div>
+                            <span class="file-badge pdf">PDF</span>
                         </div>
-                        <p class="item-desc">占位条目，后续可放链表、栈、队列、树等知识点整理。</p>
                         <div class="item-footer">
-                            <div class="item-tags"><span class="item-tag">数据结构</span></div>
-                            <span class="item-meta">2026-12</span>
+                            <div class="item-tags"><span class="item-tag">Java</span></div>
+                            <span class="item-meta">1.6 MB</span>
+                            <a class="item-link" href="assets/docs/java-study-guide.pdf" target="_blank" rel="noopener">查看 / 下载</a>
+                        </div>
+                    </div>
+
+                    <div class="glass-card item-card" data-category="note">
+                        <div class="item-top">
+                            <div class="item-name">C++体系学习建议</div>
+                            <span class="file-badge zip">ZIP</span>
+                        </div>
+                        <div class="item-footer">
+                            <div class="item-tags"><span class="item-tag">C/C++</span></div>
+                            <span class="item-meta">1.0 MB</span>
+                            <a class="item-link" href="assets/docs/cpp-study-suggestions.zip" target="_blank" rel="noopener">下载</a>
                         </div>
                     </div>
 
                     <div class="glass-card item-card" data-category="algo">
                         <div class="item-top">
-                            <div class="item-name">示例：算法竞赛题解合集</div>
-                            <span class="status-badge processing">竞赛</span>
+                            <div class="item-name">ACM 和蓝桥杯备战资料</div>
+                            <span class="file-badge pdf">PDF</span>
                         </div>
-                        <p class="item-desc">占位条目，后续可放蓝桥杯、GXCPC 等备赛题解与思路。</p>
                         <div class="item-footer">
-                            <div class="item-tags"><span class="item-tag">算法</span><span class="item-tag">题解</span></div>
-                            <span class="item-meta">2026-12</span>
+                            <div class="item-tags"><span class="item-tag">算法竞赛</span></div>
+                            <span class="item-meta">408 KB</span>
+                            <a class="item-link" href="assets/docs/acm-lanqiao-prep.pdf" target="_blank" rel="noopener">查看 / 下载</a>
                         </div>
                     </div>
 
                     <div class="glass-card item-card" data-category="other">
                         <div class="item-top">
-                            <div class="item-name">示例：其他资料</div>
-                            <span class="status-badge completed">其他</span>
+                            <div class="item-name">就业学习路线</div>
+                            <span class="file-badge doc">DOC</span>
                         </div>
-                        <p class="item-desc">占位条目，用于存放不属于以上分类的资料。</p>
                         <div class="item-footer">
-                            <div class="item-tags"><span class="item-tag">杂项</span></div>
-                            <span class="item-meta">2026-12</span>
+                            <div class="item-tags"><span class="item-tag">路线规划</span></div>
+                            <span class="item-meta">246 KB</span>
+                            <a class="item-link" href="assets/docs/career-roadmap.doc" target="_blank" rel="noopener">下载</a>
+                        </div>
+                    </div>
+
+                    <div class="glass-card item-card" data-category="other">
+                        <div class="item-top">
+                            <div class="item-name">考研学习路线</div>
+                            <span class="file-badge doc">DOC</span>
+                        </div>
+                        <div class="item-footer">
+                            <div class="item-tags"><span class="item-tag">路线规划</span></div>
+                            <span class="item-meta">250 KB</span>
+                            <a class="item-link" href="assets/docs/postgrad-roadmap.doc" target="_blank" rel="noopener">下载</a>
+                        </div>
+                    </div>
+
+                    <div class="glass-card item-card" data-category="other">
+                        <div class="item-top">
+                            <div class="item-name">计算机考研个人攻略</div>
+                            <span class="file-badge rar">RAR</span>
+                        </div>
+                        <div class="item-footer">
+                            <div class="item-tags"><span class="item-tag">路线规划</span></div>
+                            <span class="item-meta">479 KB</span>
+                            <a class="item-link" href="assets/docs/postgrad-guide.rar" target="_blank" rel="noopener">下载</a>
                         </div>
                     </div>
                 </div>
@@ -764,7 +811,7 @@
 
     <!-- Footer -->
     <footer class="site-footer">
-        <p>Copyright © 2026 · 广西科技师范学院 软件工程在读</p>
+        <p>Copyright © 2026 · 广西科技师范学院 学习资料汇总</p>
     </footer>
 
     <script>
